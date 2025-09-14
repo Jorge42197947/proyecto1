@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Inicio con Secciones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            color: white;
+            position: relative;
+        }
+
+        /* Contenedor del GIF de fondo */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1; /* Mover el GIF detrás del contenido */
+        }
+
+        .video-background img {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .cuadrado {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transform: translateY(100vh);
+            /* Animación inicial de subida y animación de pulso continuo */
+            animation: slide-up 1s forwards ease-out, pulse 2s infinite ease-in-out 1s;
+            transition: all 0.3s ease;
+        }
+        
+        .cuadrado:hover {
+            transform: scale(1.05) translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        /* Retraso para que cada cuadrado aparezca de forma secuencial */
+        .cuadrado:nth-child(1) { animation-delay: 0.1s, 1.1s; }
+        .cuadrado:nth-child(2) { animation-delay: 0.2s, 1.2s; }
+        .cuadrado:nth-child(3) { animation-delay: 0.3s, 1.3s; }
+        .cuadrado:nth-child(4) { animation-delay: 0.4s, 1.4s; }
+
+        /* Keyframes para la animación inicial de subida */
+        @keyframes slide-up {
+            from {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Keyframes para la animación de pulso */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            50% {
+                box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+            }
+            100% {
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen p-4">
+
+    <!-- GIF de fondo -->
+    <div class="video-background">
+        <img src="https://www.numaniaticos.com/wp-content/uploads/2014/11/cascada.gif" alt="Fondo animado de naturaleza">
+    </div>
+
+    <!-- Superposición para oscurecer el GIF -->
+    <div class="bg-overlay"></div>
+
+    <!-- Contenido principal -->
+    <div class="container text-center max-w-4xl mx-auto">
+        
+        <!-- Logo -->
+        <img 
+        style="height: 120px;" 
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY8E6ka94bP9E42YdL46PJiJjsXPqzgeMrh4rP3hJS9maZ2Cw3Xj6MG6ic1j2VTT2hUw4&usqp=CAU" alt="Logo de Círculo Sostenible" class="mb-4 mx-auto rounded-full">
+
+        <h1 class="text-5xl md:text-6xl font-bold mb-8">
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-lime-600">
+                Camino Verde
+            </span>
+        </h1>
+        <p style="font-size: 20px; margin-top: -10px;">
+            Explora un mundo de sostenibilidad y descubre el valor de tus acciones.
+        </p>
+
+        <!-- Contenedor de los 4 cuadrados -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 p-4">
+            
+            <!-- Sección: ¿Quiénes Somos? -->
+            <a 
+            style="height: 350px;"
+            href="#quienes-somos" class="cuadrado rounded-xl p-8 flex flex-col items-center justify-center text-center no-underline text-white">
+                <img style="margin-top: -10px; width: 150px; height: 130px;" src="https://cdn-icons-png.flaticon.com/512/2674/2674996.png" alt="Equipo" class="w-36 h-36 rounded-full mb-4 object-cover">
+                <h3 style="margin-top: -10px;" class="text-xl font-bold mb-2">¿Quiénes Somos?</h3>
+                <p class="text-sm text-gray-200">Conoce nuestra misión, visión y el equipo que trabaja por un futuro más verde.</p>
+            </a>
+
+            <!-- Sección: Puntos de reciclaje -->
+            <a 
+            style="height: 350px;"
+            href="#puntos-reciclaje" class="cuadrado rounded-xl p-8 flex flex-col items-center justify-center text-center no-underline text-white">
+                <img style="margin-top: -10px; width: 150px; height: 130px;" src="https://cdn-icons-png.freepik.com/256/3320/3320757.png?semt=ais_white_label" alt="Reciclaje" class="w-36 h-36 rounded-full mb-4 object-cover">
+                <h3 style="margin-top: -10px;" class="text-xl font-bold mb-2">Puntos de Reciclaje</h3>
+                <p class="text-sm text-gray-200">Encuentra los centros de acopio más cercanos para tus materiales reciclables.</p>
+            </a>
+
+            <!-- Sección: Ecomonedas -->
+            <a 
+            style="height: 350px;"
+            href="#ecomonedas" class="cuadrado rounded-xl p-8 flex flex-col items-center justify-center text-center no-underline text-white">
+                <img style="margin-top: -40px; width: 150px; height: 130px;"  src="https://img.freepik.com/vector-premium/combinacion-logotipo-moneda-hoja-simbolo-o-icono-dinero-eco_617472-4969.jpg" alt="Ecomonedas" class="w-36 h-36 rounded-full mb-4 object-cover">
+                <h3 style="margin-top: -10px;" class="text-xl font-bold mb-2">Ecomonedas</h3>
+                <p class="text-sm text-gray-200">Descubre cómo tus acciones sostenibles te permiten ganar ecomonedas.</p>
+            </a>
+
+            <!-- Sección: Noticias -->
+            <a 
+            style="height: 350px;"
+            href="#noticias" class="cuadrado rounded-xl p-8 flex flex-col items-center justify-center text-center no-underline text-white">
+                <img style="margin-top: -40px; width: 150px; height: 130px;" src="https://cdn-icons-png.flaticon.com/512/5304/5304115.png" alt="Noticias" class="w-36 h-36 rounded-full mb-4 object-cover">
+                <h3 
+                style="margin-top: -10px;" class="text-xl font-bold mb-2">Noticias</h3>
+                <p class="text-sm text-gray-200">Mantente al día con las últimas novedades sobre ecología y sostenibilidad.</p>
+            </a>
+            
+        </div>
+    </div>
+</body>
+</html>
+
+
+
